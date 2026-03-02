@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Science Engineer Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-start: #000000;
+      --bg-end: #4B0082;
+      --text-color: #ffffff;
+      --secondary-color: #cccccc;
+      --card-bg: #1c1c1c;
+    }
+
+    body.light {
+      --bg-start: #ffffff;
+      --bg-end: #e0d7f5;
+      --text-color: #000000;
+      --secondary-color: #333333;
+      --card-bg: #f0f0f0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, var(--bg-start), var(--bg-end));
+      color: var(--text-color);
+      min-height: 100vh;
+      transition: background 0.6s ease, color 0.6s ease;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+
+    header h2 {
+      font-weight: 300;
+      color: var(--secondary-color);
+    }
+
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: 2px solid var(--secondary-color);
+      color: var(--secondary-color);
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .toggle-btn:hover {
+      background: var(--secondary-color);
+      color: var(--bg-start);
+    }
+
+    .toggle-description {
+      position: fixed;
+      top: 20px;
+      right: 140px;
+      color: var(--secondary-color);
+      font-size: 0.9em;
+      font-style: italic;
+      transition: all 0.3s ease;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section h3 {
+      border-bottom: 1px solid var(--secondary-color);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .project-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .cv-button {
+      display: inline-block;
+      margin-top: 15px;
+      margin-right: 10px;
+      padding: 10px 20px;
+      background-color: #800080;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .cv-button:hover {
+      background-color: #5a005a;
+      transform: scale(1.1);
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: var(--secondary-color);
+    }
+
+    .footer a {
+      color: var(--secondary-color);
+      margin: 0 10px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: #e1306c;
+    }
+
+    .footer i {
+      vertical-align: middle;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .certificates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .certificate {
+      flex: 1 1 200px;
+      background: var(--card-bg);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .certificate img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1em;
+    }
+
+    form button {
+      cursor: pointer;
+    }
+
+    .review-section {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .review-section h3 {
+      margin-bottom: 20px;
+    }
+
+    .review-card {
+      background: #2d2d2d;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .side-image {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 120px;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .left-image {
+      left: 10px;
+    }
+
+    .right-image {
+      right: 10px;
+    }
+
+    /* Chatbot Styles */
+    #chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 320px;
+      max-height: 400px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform: translateY(0);
+      opacity: 1;
+      z-index: 1000;
+    }
+    #chatbot.collapsed {
+      transform: translateY(calc(100% - 50px));
+      opacity: 0.8;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    #chatbot-header {
+      background-color: #800080;
+      color: white;
+      padding: 12px 15px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: default;
+    }
+    #chatbot-header.collapsed {
+      cursor: pointer;
+      justify-content: center;
+    }
+    #chatbot-messages {
+      flex: 1;
+      padding: 10px 15px;
+      overflow-y: auto;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+    }
+    .message {
+      margin-bottom: 12px;
+      line-height: 1.3em;
+      padding: 8px 12px;
+      border-radius: 15px;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+    .message.user {
+      background-color: #5a005a;
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 3px;
+    }
+    .message.bot {
+      background-color: #4b0082;
+      color: white;
+      margin-right: auto;
+      border-bottom-left-radius: 3px;
+    }
+    #chatbot-input-container {
+      display: flex;
+      border-top: 1px solid #800080;
+      background-color: var(--card-bg);
+    }
+    #chatbot-input {
+      flex: 1;
+      border: none;
+      padding: 10px 15px;
+      font-size: 1em;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+    }
+    #chatbot-input:focus {
+      outline: none;
+      background-color: #2a2a2a;
+    }
+    #chatbot-send {
+      background-color: #800080;
+      border: none;
+      color: white;
+      padding: 0 15px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    #chatbot-send:hover {
+      background-color: #5a005a;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .side-image {
+        display: none;
+      }
+
+      .toggle-btn {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 0.9em;
+      }
+
+      .toggle-description {
+        display: none;
+      }
+
+      .profile-img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .content {
+        padding: 0 10px;
+      }
+
+      .project-card {
+        padding: 12px;
+      }
+
+      header h1 {
+        font-size: 2.5em;
+      }
+
+      header h2 {
+        font-size: 1.2em;
+      }
+
+      .cv-button {
+        font-size: 0.9em;
+      }
+
+      .section h3 {
+        font-size: 1.5em;
+      }
+
+      .review-card {
+        font-size: 0.9em;
+      }
+
+      #chatbot {
+        width: 90vw;
+        max-height: 300px;
+        right: 5vw;
+        bottom: 20px;
+      }
+      #chatbot.collapsed {
+        width: 50px;
+        height: 50px;
+        transform: translateY(calc(100% - 50px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Side Image -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Crystal_Project_display.png/600px-Crystal_Project_display.png" class="side-image left-image" alt="Computer Science Left"/>
+
+  <!-- Toggle Mode Button and Description -->
+  <button class="toggle-btn" onclick="toggleMode()">Toggle Mode</button>
+  <div class="toggle-description">Switch between Dark and Light Mode</div>
+
+  <!-- Header -->
+  <header>
+    <h1>Your Name</h1>
+    <h2>Computer Science Engineer</h2>
+  </header>
+
+  <!-- Profile Image -->
+  <div style="text-align: center;">
+    <img src="https://via.placeholder.com/150" alt="Profile" class="profile-img" />
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="section">
+      <h3>About Me</h3>
+      <p>
+        I'm a Computer Science Engineer passionate about solving problems with code and building innovative applications.
+      </p>
+    </div>
+
+    <div class="section">
+      <h3>Projects</h3>
+      <div class="project-card">
+        <strong>Smart Hospital System</strong>
+        <p>Full-stack system for managing patient records and appointments.</p>
+      </div>
+      <div class="project-card">
+        <strong>AI Chatbot</strong>
+        <p>Conversational assistant powered by Python and natural language processing.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Skills</h3>
+      <p>Python, Java, C++, HTML, CSS, JavaScript, React, SQL, Git, Algorithms, Data Structures</p>
+      <a href="cv.pdf" class="cv-button" download>Download CV</a>
+      <a href="resume.pdf" class="cv-button" target="_blank">View Resume</a>
+    </div>
+
+    <div class="section">
+      <h3>Certificates</h3>
+      <div class="certificates">
+        <div class="certificate">
+          <img src="certificates/certificate1.jpg" alt="Certificate 1" />
+          <p>Certificate Title 1</p>
+        </div>
+        <div class="certificate">
+          <img src="certificates/certificate2.jpg" alt="Certificate 2" />
+          <p>Certificate Title 2</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Book an Appointment</h3>
+      <form action="https://formsubmit.co/your_email@example.com" method="POST" style="display: flex; flex-direction: column; gap: 10px; max-width: 400px;">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="date" name="date" required>
+        <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+        <button type="submit" class="cv-button">Submit</button>
+      </form>
+    </div>
+
+    <!-- Review Section -->
+    <div class="review-section">
+      <h3>Leave a Review</h3>
+      <form action="https://formsubmit.co/your_email@example.com" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <textarea name="review" placeholder="Your Review" rows="4" required></textarea>
+        <button type="submit" class="cv-button">Submit Review</button>
+      </form>
+      <!-- Reviews Display -->
+      <div class="review-card">
+        <strong>John Doe</strong>
+        <p>This portfolio is amazing! Great projects and skills.</p>
+      </div>
+    </div>
+
+    <!-- Thanks message -->
+    <div style="text-align: center; margin-top: 30px; font-size: 1.2em;">
+      <p>Thank you for seeing my portfolio!</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a href="https://instagram.com/your_instagram" target="_blank" title="Instagram">
+      <i class="fab fa-instagram fa-lg"></i>
+    </a>
+    <a href="https://linkedin.com/in/your_linkedin" target="_blank" title="LinkedIn">
+      <i class="fab fa-linkedin fa-lg"></i>
+    </a>
+    <a href="https://github.com/your_github" target="_blank" title="GitHub">
+      <i class="fab fa-github fa-lg"></i>
+    </a>
+    <a href="mailto:your_email@example.com" title="Email">
+      <i class="fas fa-envelope fa-lg"></i>
+    </a>
+    <p style="margin-top: 10px;">© 2025 Your Name. All rights reserved.</p>
+  </div>
+
+  <!-- Chatbot -->
+  <div id="chatbot" class="collapsed" title="Chatbot - Click to open">
+    <div id="chatbot-header" class="collapsed">Chatbot <span id="chatbot-toggle-icon" style="cursor:pointer;">&#x25B2;</span></div>
+    <div id="chatbot-messages" style="display:none;"></div>
+    <div id="chatbot-input-container" style="display:none;">
+      <input type="text" id="chatbot-input" placeholder="Type a message..." autocomplete="off" />
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div>
+
+  <!-- Toggle Script -->
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("light");
+    }
+
+    // Chatbot functionality
+    (function() {
+      const chatbot = document.getElementById('chatbot');
+      const header = document.getElementById('chatbot-header');
+      const messagesContainer = document.getElementById('chatbot-messages');
+      const inputContainer = document.getElementById('chatbot-input-container');
+      const input = document.getElementById('chatbot-input');
+      const sendBtn = document.getElementById('chatbot-send');
+      const toggleIcon = document.getElementById('chatbot-toggle-icon');
+
+      // Toggle chatbot open/close
+      function toggleChatbot() {
+        const isCollapsed = chatbot.classList.contains('collapsed');
+        if (isCollapsed) {
+          chatbot.classList.remove('collapsed');
+          header.classList.remove('collapsed');
+          messagesContainer.style.display = 'block';
+          inputContainer.style.display = 'flex';
+          toggleIcon.innerHTML = '&#x25BC;'; // down arrow
+          chatbot.title = "Chatbot - Click to close";
+          input.focus();
+        } else {
+          chatbot.classList.add('collapsed');
+          header.classList.add('collapsed');
+          messagesContainer.style.display = 'none';
+          inputContainer.style.display = 'none';
+          toggleIcon.innerHTML = '&#x25B2;'; // up arrow
+          chatbot.title = "Chatbot - Click to open";
+        }
+      }
+
+      header.addEventListener('click', toggleChatbot);
+      chatbot.addEventListener('click', (e) => {
+        // Only toggle if clicking collapsed chatbot background or header
+        if (chatbot.classList.contains('collapsed') && e.target === chatbot) {
+          toggleChatbot();
+        }
+      });
+
+      // Append message to chat
+      function appendMessage(text, sender) {
+        const msg = document.createElement('div');
+        msg.className = 'message ' + sender;
+        msg.textContent = text;
+        messagesContainer.appendChild(msg);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+
+      // Simple bot responses
+      function botResponse(userText) {
+        userText = userText.toLowerCase().trim();
+
+        if (!userText) return "Please enter a message!";
+
+        if (userText.includes('hello') || userText.includes('hi')) {
+          return "Hello! How can I assist you today?";
+        } else if (userText.includes('your name')) {
+          return "I'm your friendly portfolio chatbot.";
+        } else if (userText.includes('skills')) {
+          return "I am knowledgeable about Python, Java, C++, JavaScript, React, and more!";
+        } else if (userText.includes('projects')) {
+          return "I have worked on a Smart Hospital System and an AI Chatbot project.";
+        } else if (userText.includes('thank')) {
+          return "You're welcome! Happy to help.";
+        } else if (userText.includes('help')) {
+          return "Feel free to ask me about the portfolio or the projects!";
+        } else {
+          return "Sorry, I didn't understand that. Can you please rephrase?";
+        }
+      }
+
+      // Handle sending message
+      function sendMessage() {
+        const userText = input.value.trim();
+        if (!userText) return;
+        appendMessage(userText, 'user');
+        input.value = '';
+        setTimeout(() => {
+          const reply = botResponse(userText);
+          appendMessage(reply, 'bot');
+        }, 600);
+      }
+
+      sendBtn.addEventListener('click', sendMessage);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
